@@ -418,9 +418,7 @@ func (r *mediaRepository) GetByIdAndUserId(id, userId uuid.UUID) (*models.Media,
 			FROM(table.MediaRelation.
 				INNER_JOIN(table.Media, table.MediaRelation.RelatedTo.EQ(table.Media.ID)),
 			).
-			WHERE(table.MediaRelation.MediaID.EQ(postgres.UUID(id)).
-				AND(table.Media.Deleted.IS_FALSE()).
-				AND(table.Media.Exists.IS_TRUE())),
+			WHERE(table.MediaRelation.MediaID.EQ(postgres.UUID(id))),
 	))(media.SELECT(
 		media.AllColumns,
 		image.AllColumns,
@@ -441,7 +439,7 @@ func (r *mediaRepository) GetByIdAndUserId(id, userId uuid.UUID) (*models.Media,
 		LEFT_JOIN(table.MediaProgress, table.MediaProgress.MediaID.EQ(media.ID).AND(table.MediaProgress.UserID.EQ(postgres.UUID(userId)))).
 		LEFT_JOIN(table.FavouriteMedia, table.FavouriteMedia.MediaID.EQ(media.ID).AND(table.FavouriteMedia.UserID.EQ(postgres.UUID(userId)))),
 	).
-		WHERE(media.ID.EQ(postgres.UUID(id))),
+		WHERE(media.ID.EQ(postgres.UUID(id)).AND(media.Deleted.IS_FALSE())),
 	)
 
 	util.DebugCheck(r.env, statement)
