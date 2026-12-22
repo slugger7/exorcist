@@ -1,7 +1,9 @@
-.env
+.env*
 !.env.example
-docker-compose.yml
+docker-compose*.yml
 !docker-compose.yml.example
+
+.zed
 
 .temp
 
@@ -28,17 +30,12 @@ docker-compose.yml
 go.work
 go.work.sum
 
-# env file
-.env
-
-# temp directory to put working files in
-.temp
-
 # Mac files
 .DS_Store
 
 # Built files
 build
+dist
 
 # VS Code debug binary
 *__debug_bin*
