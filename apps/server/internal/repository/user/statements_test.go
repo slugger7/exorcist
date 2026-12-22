@@ -15,7 +15,7 @@ var s = userRepository{
 func Test_GetUserByUsernameAndPassword(t *testing.T) {
 	actual, _ := s.getUserByUsernameAndPasswordStatement("someUsername", "somePassword").Sql()
 
-	exected := "\nSELECT \"user\".id AS \"user.id\",\n     \"user\".username AS \"user.username\"\nFROM public.\"user\"\nWHERE ((\"user\".username = $1::text) AND (\"user\".password = $2::text)) AND \"user\".active IS TRUE;\n"
+	exected := "\nSELECT \"user\".id AS \"user.id\",\n     \"user\".username AS \"user.username\"\nFROM public.\"user\"\nWHERE ((\"user\".username = $1::text) AND (\"user\".password = $2::text)) AND (\"user\".active IS TRUE);\n"
 	if exected != actual {
 		t.Errorf("Expected %v but got %v", exected, actual)
 	}
