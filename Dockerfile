@@ -29,7 +29,13 @@ RUN go build -o /exorcist ./apps/server/cmd/exorcist
 
 FROM golang:1.26-alpine AS exorcist
 
-RUN apk update && apk add ffmpeg
+RUN apk update && apk add \
+    ffmpeg \
+    libva \
+    mesa-va-gallium \
+    libdrm
+
+ENV LIBVA_DRIVER_NAME=radeonsi
 
 COPY --from=build_web /home/node/app/dist /web
 

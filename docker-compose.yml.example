@@ -33,6 +33,12 @@ services:
       - .env
     depends_on:
       - db
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+      - render
     volumes:
       - /mnt/some-media:/media
 

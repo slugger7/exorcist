@@ -2,6 +2,7 @@ package ffmpeg
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
 
 	errs "github.com/slugger7/exorcist/apps/server/internal/errors"
@@ -25,19 +26,25 @@ func Convert(c ConvertDto) error {
 		return fmt.Errorf(ErrNegativeWidth, *c.Dimension.Width)
 	}
 
-	ouptutArgs := ffmpeg_go.KwArgs{"vf": fmt.Sprintf("scale=%v:%v", *c.Dimension.Width, *c.Dimension.Height)}
+	ouptutArgs := ffmpeg_go.KwArgs{
+		"vaapi_device": "/dev/dri/renderD128",
+		"vf":           fmt.Sprintf("format=nv12,hwupload,scale_vaapi=%v:%v'", *c.Dimension.Width, *c.Dimension.Height),
+		"c:v":          "h264_vaapi",
+		"c:a":          "copy",
+	}
 
 	if c.ConstantRateFactor != nil {
 		ouptutArgs["crf"] = *c.ConstantRateFactor
 	}
 
-	if c.ForcePixelFormat != nil {
+	if c.ForcePixelFormat != nil && *c.ForcePixelFormat != "" {
 		ouptutArgs["pix_fmt"] = *c.ForcePixelFormat
 	}
 
-	err := ffmpeg_go.Input(c.InputFilePath).Output(c.OutputFilePath,
-		ouptutArgs).
-		Run()
+	ffmpegCmd := ffmpeg_go.Input(c.InputFilePath, ffmpeg_go.KwArgs{"hwaccel": "vaapi"}).
+		Output(c.OutputFilePath, ouptutArgs)
+	slog.Info("ffmpegCmd", slog.String("cmd", ffmpegCmd.String()))
+	err := ffmpegCmd.Run()
 	if err != nil {
 		str := err.Error()
 		_ = str
