@@ -68,6 +68,7 @@ func (d *ConvertData) ToFfmpegDto() *ffmpeg.ConvertDto {
 		ConstantRateFactor: d.ConstantRateFactor,
 		VariableBitrate:    d.VariableBitrate,
 		ForcePixelFormat:   d.ForcePixelFormat,
+		VideoEncoding:      new(ffmpeg.VideoEncoding),
 	}
 	*v.Dimension.Height = *d.Dimension.Height
 	*v.Dimension.Width = *d.Dimension.Width
