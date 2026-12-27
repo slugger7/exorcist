@@ -4,6 +4,7 @@ docker-compose*.yml
 !docker-compose.yml.example
 
 .zed
+.vscode
 
 .temp
 
