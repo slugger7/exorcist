@@ -13,6 +13,7 @@ export const VideoEncoding_h264: VideoEncoding = "h264_vaapi";
 export const VideoEncoding_hevc: VideoEncoding = "hevc_vaapi";
 export const VideoEncoding_av1: VideoEncoding = "av1_vaapi";
 export interface ConvertDto {
+  HardwareAcceleratedDecode: boolean;
   InputFilePath: string;
   OutputFilePath: string;
   Dimension: Dimension;

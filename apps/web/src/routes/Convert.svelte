@@ -43,6 +43,7 @@
   let widthErrors = $state([]);
   let keepScale = $state(true);
   let videoEncoding = $state(VideoEncoding_h264)
+  let hardwareAcceleratedDecode = $state(true)
 
   onDestroy(() => {
     pageState.media = undefined;
@@ -121,7 +122,8 @@
             dimension: { height, width },
             copyPeople,
             copyTags,
-            videoEncoding
+            videoEncoding,
+            hardwareAcceleratedDecode
           },
         });
         history.back();
@@ -179,6 +181,12 @@
         <label class="checkbox">
           <input type="checkbox" bind:checked={copyPeople} /> Copy People
         </label>
+      </div>
+
+      <div class="field">
+          <label class="checkbox">
+              <input type="checkbox" bind:checked={hardwareAcceleratedDecode} /> Hardware Accelerated Decode
+          </label>
       </div>
 
       <label class="label" for="filename">Filename</label>

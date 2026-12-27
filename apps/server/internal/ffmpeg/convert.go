@@ -28,13 +28,14 @@ func (v VideoEncoding) String() string {
 }
 
 type ConvertDto struct {
-	InputFilePath      string
-	OutputFilePath     string
-	Dimension          Dimension
-	ConstantRateFactor *int
-	VariableBitrate    *int
-	ForcePixelFormat   *string
-	VideoEncoding      *VideoEncoding
+	HardwareAcceleratedDecode bool
+	InputFilePath             string
+	OutputFilePath            string
+	Dimension                 Dimension
+	ConstantRateFactor        *int
+	VariableBitrate           *int
+	ForcePixelFormat          *string
+	VideoEncoding             *VideoEncoding
 }
 
 func Convert(c ConvertDto) error {
@@ -53,7 +54,6 @@ func Convert(c ConvertDto) error {
 		"vaapi_device": "/dev/dri/renderD128",
 		"vf":           fmt.Sprintf("format=nv12,hwupload,scale_vaapi=%v:%v'", *c.Dimension.Width, *c.Dimension.Height),
 		"c:v":          *c.VideoEncoding,
-		"c:a":          "copy",
 	}
 
 	if c.ConstantRateFactor != nil {
@@ -64,7 +64,12 @@ func Convert(c ConvertDto) error {
 		ouptutArgs["pix_fmt"] = *c.ForcePixelFormat
 	}
 
-	ffmpegCmd := ffmpeg_go.Input(c.InputFilePath, ffmpeg_go.KwArgs{"hwaccel": "vaapi"}).
+	inputArgs := ffmpeg_go.KwArgs{}
+	if c.HardwareAcceleratedDecode {
+		inputArgs = ffmpeg_go.KwArgs{"hwaccel": "vaapi", "hwaccel_device": "/dev/dri/renderD128"}
+	}
+
+	ffmpegCmd := ffmpeg_go.Input(c.InputFilePath, inputArgs).
 		Output(c.OutputFilePath, ouptutArgs)
 	slog.Info("ffmpegCmd", slog.String("cmd", ffmpegCmd.String()))
 	err := ffmpegCmd.Run()

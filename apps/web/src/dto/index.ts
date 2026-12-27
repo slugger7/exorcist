@@ -108,6 +108,7 @@ export interface ConvertData {
   variableBitrate?: number /* int */;
   forcePixelFormat?: string;
   videoEncoding?: string;
+  hardwareAcceleratedDecode: boolean;
 }
 
 //////////
