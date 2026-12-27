@@ -9,6 +9,24 @@ import (
 	ffmpeg_go "github.com/u2takey/ffmpeg-go"
 )
 
+type VideoEncoding string
+
+const (
+	VideoEncoding_h264 VideoEncoding = "h264_vaapi"
+	VideoEncoding_hevc VideoEncoding = "hevc_vaapi"
+	VideoEncoding_av1  VideoEncoding = "av1_vaapi"
+)
+
+var VideoEncodingAllValues = []VideoEncoding{
+	VideoEncoding_h264,
+	VideoEncoding_hevc,
+	VideoEncoding_av1,
+}
+
+func (v VideoEncoding) String() string {
+	return string(v)
+}
+
 type ConvertDto struct {
 	InputFilePath      string
 	OutputFilePath     string
@@ -16,6 +34,7 @@ type ConvertDto struct {
 	ConstantRateFactor *int
 	VariableBitrate    *int
 	ForcePixelFormat   *string
+	VideoEncoding      *VideoEncoding
 }
 
 func Convert(c ConvertDto) error {
@@ -26,10 +45,14 @@ func Convert(c ConvertDto) error {
 		return fmt.Errorf(ErrNegativeWidth, *c.Dimension.Width)
 	}
 
+	if c.VideoEncoding == nil || string(*c.VideoEncoding) == "" {
+		*c.VideoEncoding = VideoEncoding_h264
+	}
+
 	ouptutArgs := ffmpeg_go.KwArgs{
 		"vaapi_device": "/dev/dri/renderD128",
 		"vf":           fmt.Sprintf("format=nv12,hwupload,scale_vaapi=%v:%v'", *c.Dimension.Width, *c.Dimension.Height),
-		"c:v":          "h264_vaapi",
+		"c:v":          *c.VideoEncoding,
 		"c:a":          "copy",
 	}
 

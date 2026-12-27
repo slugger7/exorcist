@@ -56,6 +56,7 @@ type ConvertData struct {
 	ConstantRateFactor *int      `json:"constantRateFactor"`
 	VariableBitrate    *int      `json:"variableBitrate"`
 	ForcePixelFormat   *string   `json:"forcePixelFormat"`
+	VideoEncoding      *string   `json:"videoEncoding"`
 }
 
 func (d *ConvertData) ToFfmpegDto() *ffmpeg.ConvertDto {
@@ -70,6 +71,15 @@ func (d *ConvertData) ToFfmpegDto() *ffmpeg.ConvertDto {
 	}
 	*v.Dimension.Height = *d.Dimension.Height
 	*v.Dimension.Width = *d.Dimension.Width
+
+	switch *d.VideoEncoding {
+	case string(ffmpeg.VideoEncoding_hevc):
+		*v.VideoEncoding = ffmpeg.VideoEncoding_hevc
+	case string(ffmpeg.VideoEncoding_av1):
+		*v.VideoEncoding = ffmpeg.VideoEncoding_av1
+	default:
+		*v.VideoEncoding = ffmpeg.VideoEncoding_h264
+	}
 
 	return v
 }
