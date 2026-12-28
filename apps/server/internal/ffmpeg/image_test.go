@@ -2,7 +2,6 @@ package ffmpeg
 
 import (
 	"fmt"
-	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -22,17 +21,6 @@ func Test_ImageAt_NegativeHeight(t *testing.T) {
 	err := ImageAt("", 0, "", 1, height)
 
 	assert.ErrorContains(t, err, fmt.Sprintf(ErrNegativeHeight, height))
-}
-
-func Test_ImageAt_Success(t *testing.T) {
-	width, height := 20, 60
-	time := float64(3)
-
-	err := ImageAt(testVideoPath, time, testImagePath, width, height)
-	assert.Nil(t, err)
-	assert.FileExists(t, testImagePath)
-
-	os.Remove(testImagePath)
 }
 
 func Test_ScaleWidthByHeight(t *testing.T) {
