@@ -8,6 +8,7 @@ import (
 
 	"github.com/slugger7/exorcist/apps/server/internal/db/exorcist/public/model"
 	"github.com/slugger7/exorcist/apps/server/internal/dto"
+	"github.com/slugger7/exorcist/apps/server/internal/ffmpeg"
 )
 
 type EnumSet struct {
@@ -36,6 +37,7 @@ func main() {
 		{Name: "MediaRelationTypeAllValues", Enums: toStringSlice(model.MediaRelationTypeEnumAllValues)},
 		{Name: "WSTopicAllValues", Enums: toStringSlice(dto.WSTopicAllValues)},
 		{Name: "WatchStatusAllValues", Enums: toStringSlice(dto.WatchStatusAllValues)},
+		{Name: "VideoEncodingAllValues", Enums: toStringSlice(ffmpeg.VideoEncodingAllValues)},
 	}
 
 	lines := []string{}

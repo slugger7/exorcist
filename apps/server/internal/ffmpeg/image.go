@@ -79,7 +79,11 @@ func ImageAt(vid string, time float64, img string, width, height int) error {
 		return fmt.Errorf(ErrNegativeHeight, height)
 	}
 
-	err := ffmpeg_go.Input(vid, ffmpeg_go.KwArgs{"ss": time}).
+	err := ffmpeg_go.Input(vid, ffmpeg_go.KwArgs{
+		"ss":             time,
+		"hwaccel":        "vaapi",
+		"hwaccel_device": "/dev/dri/renderD128",
+	}).
 		Output(img, ffmpeg_go.KwArgs{"vframes": 1, "s": fmt.Sprintf("%vx%v", width, height)}).
 		Run()
 

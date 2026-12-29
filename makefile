@@ -10,3 +10,6 @@ mocks:
 
 test:
 	@go test ./apps/server/... -v
+
+run:
+	@go run ./apps/server/cmd/exorcist

@@ -12,6 +12,15 @@ packages:
         *
         * DO NOT EDIT
         */
+  - path: "github.com/slugger7/exorcist/apps/server/internal/ffmpeg"
+    output_path: "apps/server/ts/ffmpeg.ts"
+    indent: "  "
+    frontmatter: |
+      /**
+        * GENERATED FILE
+        *
+        * DO NOT EDIT
+        */
   - path: "github.com/slugger7/exorcist/apps/server/internal/dto"
     output_path: "apps/server/ts/index.ts"
     indent: "  "
@@ -23,3 +32,4 @@ packages:
         */
       import * as model from "./model"
       export * from "./enum"
+      export * from "./ffmpeg"

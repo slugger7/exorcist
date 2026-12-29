@@ -10,6 +10,9 @@
     calculateScaledHeight,
     calculateScaledWidth,
   } from "../lib/forms/dimensions";
+  import {
+    VideoEncoding_h264, VideoEncoding_hevc, VideoEncoding_av1
+  } from "@exorcist-dto"
 
   /** @type {{id: string}}*/
   let { id } = $props();
@@ -39,6 +42,8 @@
   let width = $state();
   let widthErrors = $state([]);
   let keepScale = $state(true);
+  let videoEncoding = $state(VideoEncoding_h264)
+  let hardwareAcceleratedDecode = $state(true)
 
   onDestroy(() => {
     pageState.media = undefined;
@@ -117,6 +122,8 @@
             dimension: { height, width },
             copyPeople,
             copyTags,
+            videoEncoding,
+            hardwareAcceleratedDecode
           },
         });
         history.back();
@@ -174,6 +181,12 @@
         <label class="checkbox">
           <input type="checkbox" bind:checked={copyPeople} /> Copy People
         </label>
+      </div>
+
+      <div class="field">
+          <label class="checkbox">
+              <input type="checkbox" bind:checked={hardwareAcceleratedDecode} /> Hardware Accelerated Decode
+          </label>
       </div>
 
       <label class="label" for="filename">Filename</label>
@@ -304,6 +317,17 @@
           <input class="checkbox" type="checkbox" bind:checked={keepScale} /> Keep
           scale
         </label>
+      </div>
+
+      <div class="field is-expanded">
+          <label class="label" for="videoEncoding">Video Encoding</label>
+          <div class="select control">
+              <select name="videoEncoding" bind:value={videoEncoding}>
+                  <option value={VideoEncoding_av1}>AV1</option>
+                  <option value={VideoEncoding_h264}>H264</option>
+                  <option value={VideoEncoding_hevc}>H265|HEVC</option>
+              </select>
+          </div>
       </div>
 
       <div class="field">

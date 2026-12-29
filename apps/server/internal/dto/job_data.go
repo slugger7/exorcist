@@ -47,15 +47,17 @@ type GenerateChaptersData struct {
 }
 
 type ConvertData struct {
-	MediaId            uuid.UUID `json:"mediaId" binding:"required"`
-	Dimension          Dimension `json:"dimension"`
-	Filename           string    `json:"filename" binding:"required"`
-	CopyTags           *bool     `json:"copyTags"`
-	CopyPeople         *bool     `json:"copyPeople"`
-	Path               string    `json:"path" tstype:"-"` // omitted for clients
-	ConstantRateFactor *int      `json:"constantRateFactor"`
-	VariableBitrate    *int      `json:"variableBitrate"`
-	ForcePixelFormat   *string   `json:"forcePixelFormat"`
+	MediaId                   uuid.UUID `json:"mediaId" binding:"required"`
+	Dimension                 Dimension `json:"dimension"`
+	Filename                  string    `json:"filename" binding:"required"`
+	CopyTags                  *bool     `json:"copyTags"`
+	CopyPeople                *bool     `json:"copyPeople"`
+	Path                      string    `json:"path" tstype:"-"` // omitted for clients
+	ConstantRateFactor        *int      `json:"constantRateFactor"`
+	VariableBitrate           *int      `json:"variableBitrate"`
+	ForcePixelFormat          *string   `json:"forcePixelFormat"`
+	VideoEncoding             *string   `json:"videoEncoding"`
+	HardwareAcceleratedDecode bool      `json:"hardwareAcceleratedDecode"`
 }
 
 func (d *ConvertData) ToFfmpegDto() *ffmpeg.ConvertDto {
@@ -67,9 +69,20 @@ func (d *ConvertData) ToFfmpegDto() *ffmpeg.ConvertDto {
 		ConstantRateFactor: d.ConstantRateFactor,
 		VariableBitrate:    d.VariableBitrate,
 		ForcePixelFormat:   d.ForcePixelFormat,
+		VideoEncoding:      new(ffmpeg.VideoEncoding),
 	}
 	*v.Dimension.Height = *d.Dimension.Height
 	*v.Dimension.Width = *d.Dimension.Width
+
+	switch *d.VideoEncoding {
+	case string(ffmpeg.VideoEncoding_hevc):
+		*v.VideoEncoding = ffmpeg.VideoEncoding_hevc
+	case string(ffmpeg.VideoEncoding_av1):
+		*v.VideoEncoding = ffmpeg.VideoEncoding_av1
+	default:
+		*v.VideoEncoding = ffmpeg.VideoEncoding_h264
+	}
+	v.HardwareAcceleratedDecode = d.HardwareAcceleratedDecode
 
 	return v
 }

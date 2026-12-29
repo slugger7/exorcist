@@ -6,6 +6,7 @@
   */
 import * as model from "./model"
 export * from "./enum"
+export * from "./ffmpeg"
 
 //////////
 // source: enum.go
@@ -106,6 +107,8 @@ export interface ConvertData {
   constantRateFactor?: number /* int */;
   variableBitrate?: number /* int */;
   forcePixelFormat?: string;
+  videoEncoding?: string;
+  hardwareAcceleratedDecode: boolean;
 }
 
 //////////
